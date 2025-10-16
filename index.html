@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificato - Rifare il Corso</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            font-family: Georgia, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .certificato {
+            width: 800px;
+            background: #fffef7;
+            padding: 50px;
+            border: 15px solid #ff9800;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            text-align: center;
+        }
+        .certificato::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+            border: 3px solid #ffcc80;
+            border-radius: 10px;
+        }
+        .badge {
+            position: absolute;
+            top: -40px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            background: #ff9800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 5px solid #f57c00;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transform: rotate(-15deg);
+        }
+        .emoji-triste {
+            font-size: 80px;
+            margin-bottom: 20px;
+            line-height: 1;
+            animation: dondola 2s infinite;
+        }
+        @keyframes dondola {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        h1 {
+            color: #e65100;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .frase-principale {
+            font-size: 1.8em;
+            color: #424242;
+            font-weight: bold;
+            margin: 30px 20px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        .testo {
+            font-size: 1.3em;
+            color: #424242;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+        .nome-squadra {
+            display: inline-block;
+            background: #ffe0b2;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 2em;
+            font-weight: bold;
+            color: #e65100;
+            margin: 20px 0;
+            border: 3px solid #ff9800;
+        }
+        .punteggio {
+            font-size: 3.5em;
+            color: #ff6f00;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .punteggio-label {
+            font-size: 1.2em;
+            color: #757575;
+            margin-top: -10px;
+        }
+        .motivazione {
+            background: #fff3e0;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #ff9800;
+        }
+        .motivazione h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+        .motivazione ul {
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 2;
+        }
+        .motivazione li {
+            color: #424242;
+            margin: 10px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+            color: #757575;
+            font-size: 1em;
+        }
+        .data {
+            margin-top: 15px;
+            font-style: italic;
+            color: #9e9e9e;
+        }
+        .firma {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+        .firma-box {
+            text-align: center;
+        }
+        .linea-firma {
+            border-top: 2px solid #424242;
+            margin: 10px 30px;
+        }
+        .call-to-action {
+            background: #ff9800;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        @media print {
+            body {
+                background: white;
+            }
+            .certificato {
+                border: 15px solid #ff9800;
+                box-shadow: none;
+            }
+        }
+        .input-field {
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            padding: 10px 20px;
+            font-size: 1.5em;
+            text-align: center;
+            border-radius: 8px;
+            margin: 10px auto;
+            display: block;
+            max-width: 400px;
+            font-family: Georgia, serif;
+        }
+        .btn-stampa {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .btn-stampa:hover {
+            background: #f57c00;
+        }
+        .edit-mode {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fff3e0;
+            border-radius: 10px;
+        }
+        @media print {
+            .edit-mode, .btn-stampa {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="certificato">
+        <div class="badge">📚</div>
+        
+        <div class="emoji-triste">🌱😅</div>
+        
+        <h1>Attestato di Partecipazione</h1>
+        
+        <div class="frase-principale">
+            "Non dico però e però,<br>
+            ma e ma forse...<br>
+            dovresti rifare il corso!"
+        </div>
+        
+        <div class="testo">
+            Si attesta che la squadra
+        </div>
+        
+        <div class="nome-squadra" id="nomeSquadra">Squadra [Nome]</div>
+        
+        <div class="testo">
+            ha partecipato con entusiasmo alla Sfida sulla Sostenibilità Ambientale<br>
+            ottenendo il punteggio di
+        </div>
+        
+        <div class="punteggio" id="punteggioFinale">XX</div>
+        <div class="punteggio-label">punti</div>
+        
+        <div class="motivazione">
+            <h3>💡 Suggerimenti per il prossimo tentativo:</h3>
+            <ul>
+                <li>📖 Rivedere i materiali del corso con attenzione</li>
+                <li>🤔 Prendersi più tempo per riflettere</li>
+                <li>💬 Discutere in gruppo prima di rispondere</li>
+                <li>🌍 Ricordare: la sostenibilità è una questione di tutti!</li>
+            </ul>
+        </div>
+        
+        <div class="call-to-action">
+            🔄 La sfida vi aspetta di nuovo!<br>
+            Non arrendetevi: il pianeta conta su di voi! 🌍
+        </div>
+        
+        <div class="footer">
+            <div><strong>📚 Formazione Continua - FiberCop 📚</strong></div>
+            <div class="data" id="dataCorrente"></div>
+        </div>
+        
+        <div class="firma">
+            <div class="firma-box">
+                <div class="linea-firma"></div>
+                <div>Il Formatore</div>
+            </div>
+            <div class="firma-box">
+                <div class="linea-firma"></div>
+                <div>FiberCop Sustainability Team</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="edit-mode" style="text-align:center; margin-top:30px;">
+        <h3 style="color:#e65100; margin-bottom:15px;">Personalizza il certificato</h3>
+        <input type="text" class="input-field" id="inputNome" placeholder="Nome della squadra" onchange="aggiornaNome()">
+        <input type="number" class="input-field" id="inputPunteggio" placeholder="Punteggio" onchange="aggiornaPunteggio()">
+        <button class="btn-stampa" onclick="window.print()">🖨️ Stampa Certificato</button>
+    </div>
+    
+    <script>
+        var oggi = new Date();
+        var giorno = oggi.getDate();
+        var mese = oggi.getMonth() + 1;
+        var anno = oggi.getFullYear();
+        document.getElementById('dataCorrente').textContent = giorno + '/' + mese + '/' + anno;
+        
+        function aggiornaNome() {
+            var nome = document.getElementById('inputNome').value;
+            if (nome) {
+                document.getElementById('nomeSquadra').textContent = nome;
+            }
+        }
+        
+        function aggiornaPunteggio() {
+            var punteggio = document.getElementById('inputPunteggio').value;
+            if (punteggio) {
+                document.getElementById('punteggioFinale').textContent = punteggio;
+            }
+        }
+    </script>
+</body>
+</html>
